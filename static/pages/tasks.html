@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks — ElecPro</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-bolt"></i></div>
+      <div><div class="sidebar-title">ElecPro</div><div class="sidebar-sub" id="sidebarSub">Panel</div></div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar"></div>
+      <div class="user-info"><div class="name"></div><div class="role"></div></div>
+      <span class="role-badge"></span>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-footer"><button class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+  </aside>
+  <div class="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="hamburger"><i class="fas fa-bars"></i></button>
+      <div class="top-bar-title">Task Tracking</div>
+      <div class="top-bar-search"><i class="fas fa-search"></i><input type="text" placeholder="Search tasks..."></div>
+      <div class="top-bar-actions">
+        <div class="user-avatar" style="width:36px;height:36px;font-size:.8rem;cursor:pointer" onclick="window.location.href='profile.html'"></div>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div><h1>Tasks</h1><p>Monitor and update task progress across all jobs.</p></div>
+        <div class="page-header-actions" id="taskActionBar"></div>
+      </div>
+
+      <!-- Task Progress Overview -->
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px">
+        <div class="stat-card blue" style="padding:16px 20px">
+          <div class="stat-icon blue-bg" style="width:42px;height:42px"><i class="fas fa-list"></i></div>
+          <div class="stat-info"><div class="val" style="font-size:1.5rem" id="t-total">8</div><div class="lbl">Total Tasks</div></div>
+        </div>
+        <div class="stat-card yellow" style="padding:16px 20px">
+          <div class="stat-icon yellow-bg" style="width:42px;height:42px"><i class="fas fa-clock"></i></div>
+          <div class="stat-info"><div class="val" style="font-size:1.5rem" id="t-pending">4</div><div class="lbl">Pending</div></div>
+        </div>
+        <div class="stat-card red" style="padding:16px 20px">
+          <div class="stat-icon red-bg" style="width:42px;height:42px"><i class="fas fa-spinner"></i></div>
+          <div class="stat-info"><div class="val" style="font-size:1.5rem" id="t-inprog">2</div><div class="lbl">In Progress</div></div>
+        </div>
+        <div class="stat-card green" style="padding:16px 20px">
+          <div class="stat-icon green-bg" style="width:42px;height:42px"><i class="fas fa-check-double"></i></div>
+          <div class="stat-info"><div class="val" style="font-size:1.5rem" id="t-done">2</div><div class="lbl">Completed</div></div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-input" style="flex:2">
+          <i class="fas fa-search"></i>
+          <input type="text" id="taskSearchInput" placeholder="Search tasks...">
+        </div>
+        <select class="filter-select" id="taskStatusFilter">
+          <option value="">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="inprogress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data-table" id="taskTable">
+            <thead><tr>
+              <th>Task</th>
+              <th>Job</th>
+              <th>Assigned To</th>
+              <th>Progress</th>
+              <th>Status</th>
+              <th>Due Date</th>
+              <th>Actions</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Task Add/Edit Modal -->
+<div class="modal-overlay" id="taskModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="taskModalTitle">Add Task</h3>
+      <button class="modal-close" onclick="closeModal('taskModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="taskForm">
+        <div class="form-group">
+          <label class="form-label">Task Title *</label>
+          <input type="text" id="tf-title" class="form-control" placeholder="e.g. Install conduit" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Job *</label>
+            <select id="tf-job" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Assign To</label>
+            <select id="tf-elec" class="form-control"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select id="tf-status" class="form-control">
+              <option value="pending">Pending</option>
+              <option value="inprogress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Progress %</label>
+            <input type="number" id="tf-progress" class="form-control" min="0" max="100" value="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Due Date</label>
+          <input type="date" id="tf-due" class="form-control">
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('taskModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="document.getElementById('taskForm').dispatchEvent(new Event('submit'))">
+        <i class="fas fa-save"></i> Save Task
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.getElementById('sidebarNav');
+  const sub = document.getElementById('sidebarSub');
+  loadSession().then(u => {
+  if (u?.role === 'admin') {
+    sub.textContent = 'Admin Panel';
+    nav.innerHTML = `
+      <div class="nav-section-label">Main</div>
+      <div class="nav-item" data-page="admin-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</div>
+      <div class="nav-item" data-page="electricians.html"><i class="fas fa-users-cog"></i> Electricians</div>
+      <div class="nav-item" data-page="jobs.html"><i class="fas fa-briefcase"></i> Jobs</div>
+      <div class="nav-item active" data-page="tasks.html"><i class="fas fa-tasks"></i> Tasks</div>
+      <div class="nav-section-label">Resources</div>
+      <div class="nav-item" data-page="materials.html"><i class="fas fa-boxes"></i> Materials</div>
+      <div class="nav-item" data-page="reports.html"><i class="fas fa-chart-bar"></i> Reports</div>
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item" data-page="profile.html"><i class="fas fa-user-circle"></i> Profile</div>`;
+    document.getElementById('taskActionBar').innerHTML = `<button class="btn btn-primary" id="addTaskBtn"><i class="fas fa-plus"></i> Add Task</button>`;
+  } else {
+    sub.textContent = 'Electrician';
+    nav.innerHTML = `
+      <div class="nav-section-label">My Work</div>
+      <div class="nav-item" data-page="elec-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</div>
+      <div class="nav-item" data-page="jobs.html"><i class="fas fa-briefcase"></i> My Jobs</div>
+      <div class="nav-item active" data-page="tasks.html"><i class="fas fa-tasks"></i> My Tasks</div>
+      <div class="nav-item" data-page="materials.html"><i class="fas fa-boxes"></i> Materials</div>
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item" data-page="profile.html"><i class="fas fa-user-circle"></i> Profile</div>`;
+  }
+    initTasks();
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — ElecPro</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-bolt"></i></div>
+      <div><div class="sidebar-title">ElecPro</div><div class="sidebar-sub" id="sidebarSub">Panel</div></div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar"></div>
+      <div class="user-info"><div class="name"></div><div class="role"></div></div>
+      <span class="role-badge"></span>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-footer"><button class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+  </aside>
+  <div class="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="hamburger"><i class="fas fa-bars"></i></button>
+      <div class="top-bar-title">Profile</div>
+      <div class="top-bar-actions">
+        <div class="user-avatar" style="width:36px;height:36px;font-size:.8rem;cursor:pointer" id="topAvatar"></div>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div><h1>My Profile</h1><p>Manage your account information and preferences.</p></div>
+      </div>
+
+      <!-- Profile Header Card -->
+      <div class="profile-header">
+        <div class="profile-avatar-lg" id="prof-avatar">?</div>
+        <div class="profile-info">
+          <div class="role-tag" id="prof-role">Role</div>
+          <h2 id="prof-name">Loading...</h2>
+          <div class="email"><i class="fas fa-envelope" style="margin-right:7px"></i><span id="prof-email">—</span></div>
+        </div>
+      </div>
+
+      <div class="grid-21">
+        <!-- Edit Form -->
+        <div class="card">
+          <div class="card-header"><span class="card-title">Edit Profile</span></div>
+          <div class="card-body">
+            <form id="profileForm">
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-user input-icon"></i>
+                  <input type="text" id="pf-name" class="form-control" placeholder="Your name">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-envelope input-icon"></i>
+                  <input type="email" id="pf-email" class="form-control" placeholder="email@example.com" disabled style="background:var(--grey-light);cursor:not-allowed">
+                </div>
+                <p style="font-size:.78rem;color:var(--grey-text);margin-top:5px"><i class="fas fa-info-circle"></i> Email cannot be changed.</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-phone input-icon"></i>
+                  <input type="tel" id="pf-phone" class="form-control" placeholder="555-0100">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">New Password</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-lock input-icon"></i>
+                  <input type="password" id="pf-pass" class="form-control" placeholder="Leave blank to keep current">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="justify-content:center;width:100%">
+                <i class="fas fa-save"></i> Save Changes
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Sidebar Info -->
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <!-- Account Info -->
+          <div class="card">
+            <div class="card-header"><span class="card-title">Account Details</span></div>
+            <div class="card-body">
+              <div id="accountDetails" style="display:flex;flex-direction:column;gap:14px"></div>
+            </div>
+          </div>
+
+          <!-- Danger Zone -->
+          <div class="card" style="border-color:rgba(229,48,58,0.2)">
+            <div class="card-header" style="background:rgba(229,48,58,0.04)">
+              <span class="card-title" style="color:var(--danger)"><i class="fas fa-exclamation-triangle"></i> Account Actions</span>
+            </div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+              <button class="btn btn-danger" id="profileLogout" style="justify-content:center">
+                <i class="fas fa-sign-out-alt"></i> Log Out
+              </button>
+              <button class="btn btn-ghost" style="justify-content:center;color:var(--danger)">
+                <i class="fas fa-trash"></i> Delete Account
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  loadSession().then(u => {
+  if (!u) { window.location.href = 'login.html'; return; }
+  renderSidebarUser();
+  const topAv = document.getElementById('topAvatar');
+  if (topAv) topAv.textContent = u.avatar || u.name[0];
+
+  const nav = document.getElementById('sidebarNav');
+  const sub = document.getElementById('sidebarSub');
+  const dashPage = u.role === 'admin' ? 'admin-dashboard.html' : u.role === 'electrician' ? 'elec-dashboard.html' : 'user-dashboard.html';
+
+  if (u.role === 'admin') {
+    sub.textContent = 'Admin Panel';
+    nav.innerHTML = `
+      <div class="nav-section-label">Main</div>
+      <div class="nav-item" data-page="${dashPage}"><i class="fas fa-th-large"></i> Dashboard</div>
+      <div class="nav-item" data-page="electricians.html"><i class="fas fa-users-cog"></i> Electricians</div>
+      <div class="nav-item" data-page="jobs.html"><i class="fas fa-briefcase"></i> Jobs</div>
+      <div class="nav-item" data-page="tasks.html"><i class="fas fa-tasks"></i> Tasks</div>
+      <div class="nav-section-label">Resources</div>
+      <div class="nav-item" data-page="materials.html"><i class="fas fa-boxes"></i> Materials</div>
+      <div class="nav-item" data-page="reports.html"><i class="fas fa-chart-bar"></i> Reports</div>
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item active" data-page="profile.html"><i class="fas fa-user-circle"></i> Profile</div>`;
+  } else if (u.role === 'electrician') {
+    sub.textContent = 'Electrician';
+    nav.innerHTML = `
+      <div class="nav-section-label">My Work</div>
+      <div class="nav-item" data-page="${dashPage}"><i class="fas fa-th-large"></i> Dashboard</div>
+      <div class="nav-item" data-page="jobs.html"><i class="fas fa-briefcase"></i> My Jobs</div>
+      <div class="nav-item" data-page="tasks.html"><i class="fas fa-tasks"></i> My Tasks</div>
+      <div class="nav-item" data-page="materials.html"><i class="fas fa-boxes"></i> Materials</div>
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item active" data-page="profile.html"><i class="fas fa-user-circle"></i> Profile</div>`;
+  } else {
+    sub.textContent = 'Client View';
+    nav.innerHTML = `
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item" data-page="${dashPage}"><i class="fas fa-th-large"></i> Dashboard</div>
+      <div class="nav-item" data-page="jobs.html"><i class="fas fa-briefcase"></i> Jobs</div>
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item active" data-page="profile.html"><i class="fas fa-user-circle"></i> Profile</div>`;
+  }
+
+  initProfile();
+
+  // Account details block
+  document.getElementById('accountDetails').innerHTML = [
+    { icon: 'fa-id-badge', label: 'Role', val: u.role.charAt(0).toUpperCase() + u.role.slice(1) },
+    { icon: 'fa-envelope', label: 'Email', val: u.email },
+    { icon: 'fa-phone', label: 'Phone', val: u.phone || 'Not set' },
+    { icon: 'fa-circle', label: 'Status', val: `<span class="status-badge badge-active">Active</span>` },
+  ].map(item => `
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:34px;height:34px;border-radius:8px;background:var(--blue-pale);display:grid;place-items:center;flex-shrink:0">
+        <i class="fas ${item.icon}" style="color:var(--blue-main);font-size:.85rem"></i>
+      </div>
+      <div>
+        <div style="font-size:.75rem;color:var(--grey-text)">${item.label}</div>
+        <div style="font-size:.88rem;font-weight:500;color:var(--text-dark)">${item.val}</div>
+      </div>
+    </div>`).join('');
+  }); // end loadSession
+});
+</script>
+</body>
+</html>

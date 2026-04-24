@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — ElecPro</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-left">
+    <div class="auth-left-grid"></div>
+    <div class="auth-brand">
+      <div class="logo-big"><i class="fas fa-bolt"></i></div>
+      <h2>Welcome Back</h2>
+      <p>Sign in to manage your electrical contracting operations from one place.</p>
+    </div>
+    <div class="auth-features">
+      <div class="auth-feature-item"><i class="fas fa-shield-alt"></i><span>Secure role-based access</span></div>
+      <div class="auth-feature-item"><i class="fas fa-bolt"></i><span>Real-time job &amp; task tracking</span></div>
+      <div class="auth-feature-item"><i class="fas fa-chart-bar"></i><span>Instant reports &amp; analytics</span></div>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-box">
+      <a href="../index.html" style="display:inline-flex;align-items:center;gap:7px;color:var(--grey-text);font-size:.85rem;margin-bottom:28px;text-decoration:none">
+        <i class="fas fa-arrow-left"></i> Back to Home
+      </a>
+      <h1>Sign In</h1>
+      <p class="sub">Enter your credentials to access your dashboard.</p>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="input-with-icon">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="loginEmail" class="form-control" placeholder="admin@gmail.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-with-icon">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="loginPass" class="form-control" placeholder="Your password" required>
+            <button type="button" class="toggle-pass"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:13px;margin-top:8px">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+      </form>
+
+      <div style="margin-top:28px;padding:20px;background:var(--grey-light);border-radius:var(--radius-sm)">
+        <p style="font-size:.78rem;color:var(--grey-text);text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px;font-weight:600">Quick Demo Login</p>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button class="demo-btn btn btn-ghost btn-sm" data-email="admin@gmail.com" data-pass="admin123"
+            style="justify-content:flex-start;gap:10px">
+            <span style="width:28px;height:28px;border-radius:6px;background:rgba(30,111,217,.15);display:grid;place-items:center;font-size:.75rem">
+              <i class="fas fa-crown" style="color:var(--blue-main)"></i>
+            </span>
+            <span><strong>Admin</strong> — admin@gmail.com / admin123</span>
+          </button>
+          <button class="demo-btn btn btn-ghost btn-sm" data-email="electrician@gmail.com" data-pass="elec123"
+            style="justify-content:flex-start;gap:10px">
+            <span style="width:28px;height:28px;border-radius:6px;background:rgba(245,166,35,.15);display:grid;place-items:center;font-size:.75rem">
+              <i class="fas fa-hard-hat" style="color:var(--warning)"></i>
+            </span>
+            <span><strong>Electrician</strong> — electrician@gmail.com / elec123</span>
+          </button>
+          <button class="demo-btn btn btn-ghost btn-sm" data-email="user1@gmail.com" data-pass="user123"
+            style="justify-content:flex-start;gap:10px">
+            <span style="width:28px;height:28px;border-radius:6px;background:rgba(0,179,125,.15);display:grid;place-items:center;font-size:.75rem">
+              <i class="fas fa-user" style="color:var(--success)"></i>
+            </span>
+            <span><strong>Client</strong> — user1@gmail.com / user123</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-switch">
+        Don't have an account? <a href="register.html">Create one</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+</body>
+</html>

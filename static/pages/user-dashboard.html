@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Client Dashboard — ElecPro</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-bolt"></i></div>
+      <div>
+        <div class="sidebar-title">ElecPro</div>
+        <div class="sidebar-sub">Client View</div>
+      </div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">U</div>
+      <div class="user-info">
+        <div class="name" id="sidebarName">Client</div>
+        <div class="role">user</div>
+      </div>
+      <span class="role-badge role-user">user</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item active" data-page="user-dashboard.html">
+        <i class="fas fa-th-large"></i> Dashboard
+      </div>
+      <div class="nav-item" data-page="jobs.html">
+        <i class="fas fa-briefcase"></i> View Jobs
+      </div>
+      <div class="nav-item" data-page="electricians.html">
+        <i class="fas fa-hard-hat"></i> Electricians
+      </div>
+
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item" data-page="profile.html">
+        <i class="fas fa-user-circle"></i> My Profile
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay"></div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <div class="top-bar">
+      <button class="hamburger"><i class="fas fa-bars"></i></button>
+      <div class="top-bar-title">Client Dashboard</div>
+
+      <div class="top-bar-actions">
+        <div class="icon-btn" id="notifBtn" style="position:relative">
+          <i class="fas fa-bell"></i>
+          <span class="notif-dot"></span>
+        </div>
+
+        <!-- Avatar click already works -->
+        <div class="user-avatar"
+             id="navAvatar"
+             style="width:36px;height:36px;font-size:.8rem;cursor:pointer"
+             onclick="window.location.href='profile.html'">
+          U
+        </div>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- Welcome -->
+      <div class="welcome-banner">
+        <div class="welcome-text">
+          <h2 id="welcomeMsg">Welcome back!</h2>
+          <p>Here's an overview of our team and active projects.</p>
+        </div>
+        <div class="welcome-icon"><i class="fas fa-user"></i></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-icon blue-bg"><i class="fas fa-hard-hat"></i></div>
+          <div class="stat-info">
+            <div class="val" id="statElec">—</div>
+            <div class="lbl">Available Electricians</div>
+          </div>
+        </div>
+
+        <div class="stat-card yellow">
+          <div class="stat-icon yellow-bg"><i class="fas fa-briefcase"></i></div>
+          <div class="stat-info">
+            <div class="val" id="statOpen">—</div>
+            <div class="lbl">Open Jobs</div>
+          </div>
+        </div>
+
+        <div class="stat-card green">
+          <div class="stat-icon green-bg"><i class="fas fa-circle-check"></i></div>
+          <div class="stat-info">
+            <div class="val" id="statDone">—</div>
+            <div class="lbl">Completed Jobs</div>
+          </div>
+        </div>
+
+        <div class="stat-card red">
+          <div class="stat-icon red-bg"><i class="fas fa-spinner"></i></div>
+          <div class="stat-info">
+            <div class="val" id="statProg">—</div>
+            <div class="lbl">In Progress</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Electricians -->
+      <div class="section-header dash" style="margin-top:8px">
+        <h2 class="section-title" style="font-size:1.1rem">Our Electrician Team</h2>
+        <span class="section-badge" id="elecCount">0 specialists</span>
+      </div>
+
+      <div id="elecGrid" class="elec-grid" style="margin-bottom:28px"></div>
+
+      <!-- Jobs -->
+      <div class="section-header dash">
+        <h2 class="section-title" style="font-size:1.1rem">Recent Jobs</h2>
+        <a href="jobs.html" class="btn btn-ghost btn-sm">
+          View All <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Job Title</th>
+                <th>Location</th>
+                <th>Assigned To</th>
+                <th>Deadline</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="jobsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="../js/app.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadSession();
+  initUserDashboard();
+
+  // ✅ Sidebar navigation working
+  document.addEventListener('click', function(e) {
+    const item = e.target.closest('.nav-item');
+    if (item && item.dataset.page) {
+      window.location.href = item.dataset.page;
+    }
+  });
+
+  // ✅ Active menu highlight
+  const currentPage = window.location.pathname.split('/').pop();
+  document.querySelectorAll('.nav-item').forEach(item => {
+    if (item.dataset.page === currentPage) {
+      item.classList.add('active');
+    } else {
+      item.classList.remove('active');
+    }
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materials — ElecPro</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-bolt"></i></div>
+      <div><div class="sidebar-title">ElecPro</div><div class="sidebar-sub" id="sidebarSub">Panel</div></div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar"></div>
+      <div class="user-info"><div class="name"></div><div class="role"></div></div>
+      <span class="role-badge"></span>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-footer"><button class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+  </aside>
+  <div class="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="hamburger"><i class="fas fa-bars"></i></button>
+      <div class="top-bar-title">Materials</div>
+      <div class="top-bar-search"><i class="fas fa-search"></i><input type="text" placeholder="Search..."></div>
+      <div class="top-bar-actions">
+        <div class="user-avatar" style="width:36px;height:36px;font-size:.8rem;cursor:pointer" onclick="window.location.href='profile.html'"></div>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div><h1>Materials</h1><p>Track inventory levels and usage across all projects.</p></div>
+        <div class="page-header-actions" id="matActionBar"></div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:24px">
+        <div class="stat-card blue" style="padding:16px 20px">
+          <div class="stat-icon blue-bg" style="width:42px;height:42px"><i class="fas fa-boxes"></i></div>
+          <div class="stat-info"><div class="val" style="font-size:1.5rem" id="mat-total-types">—</div><div class="lbl">Material Types</div></div>
+        </div>
+        <div class="stat-card yellow" style="padding:16px 20px">
+          <div class="stat-icon yellow-bg" style="width:42px;height:42px"><i class="fas fa-exclamation-triangle"></i></div>
+          <div class="stat-info"><div class="val" style="font-size:1.5rem" id="mat-low-stock">—</div><div class="lbl">Low Stock Items</div></div>
+        </div>
+        <div class="stat-card green" style="padding:16px 20px">
+          <div class="stat-icon green-bg" style="width:42px;height:42px"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-info"><div class="val" style="font-size:1.5rem" id="mat-well-stocked">—</div><div class="lbl">Well Stocked</div></div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-input" style="flex:2">
+          <i class="fas fa-search"></i>
+          <input type="text" id="matSearchInput" placeholder="Search materials...">
+        </div>
+        <select class="filter-select" id="catFilter">
+          <option value="">All Categories</option>
+          <option>Wire</option><option>Breakers</option><option>Conduit</option>
+          <option>Boxes</option><option>Lighting</option><option>Outlets</option><option>Supplies</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data-table" id="matTable">
+            <thead><tr>
+              <th>Material</th>
+              <th>Category</th>
+              <th>Total Stock</th>
+              <th>Used</th>
+              <th>Remaining</th>
+              <th>Usage %</th>
+              <th>Actions</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Material Modal -->
+<div class="modal-overlay" id="matModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="matModalTitle">Add Material</h3>
+      <button class="modal-close" onclick="closeModal('matModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="matForm">
+        <div class="form-group">
+          <label class="form-label">Material Name *</label>
+          <input type="text" id="mf-name" class="form-control" placeholder="e.g. Copper Wire 12AWG" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Quantity *</label>
+            <input type="number" id="mf-qty" class="form-control" placeholder="100" min="0" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Used (stock out)</label>
+            <input type="number" id="mf-used" class="form-control" placeholder="0" min="0" value="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Unit</label>
+          <input type="text" id="mf-unit" class="form-control" placeholder="ft, pcs, rolls...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select id="mf-cat" class="form-control">
+            <option>Wire</option><option>Breakers</option><option>Conduit</option>
+            <option>Boxes</option><option>Lighting</option><option>Outlets</option><option>Supplies</option>
+          </select>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="cancelMatModal">Cancel</button>
+      <button class="btn btn-primary" onclick="document.getElementById('matForm').dispatchEvent(new Event('submit'))">
+        <i class="fas fa-save"></i> Add Material
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  loadSession().then(u => {
+  renderSidebarUser();
+  const nav = document.getElementById('sidebarNav');
+  const sub = document.getElementById('sidebarSub');
+  if (u?.role === 'admin') {
+    sub.textContent = 'Admin Panel';
+    nav.innerHTML = `
+      <div class="nav-section-label">Main</div>
+      <div class="nav-item" data-page="admin-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</div>
+      <div class="nav-item" data-page="electricians.html"><i class="fas fa-users-cog"></i> Electricians</div>
+      <div class="nav-item" data-page="jobs.html"><i class="fas fa-briefcase"></i> Jobs</div>
+      <div class="nav-item" data-page="tasks.html"><i class="fas fa-tasks"></i> Tasks</div>
+      <div class="nav-section-label">Resources</div>
+      <div class="nav-item active" data-page="materials.html"><i class="fas fa-boxes"></i> Materials</div>
+      <div class="nav-item" data-page="reports.html"><i class="fas fa-chart-bar"></i> Reports</div>
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item" data-page="profile.html"><i class="fas fa-user-circle"></i> Profile</div>`;
+    document.getElementById('matActionBar').innerHTML = `<button class="btn btn-primary" id="addMatBtn"><i class="fas fa-plus"></i> Add Material</button>`;
+  } else {
+    sub.textContent = u?.role === 'electrician' ? 'Electrician' : 'Client View';
+    nav.innerHTML = `
+      <div class="nav-section-label">My Work</div>
+      <div class="nav-item" data-page="${u?.role==='electrician'?'elec':'user'}-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</div>
+      <div class="nav-item" data-page="jobs.html"><i class="fas fa-briefcase"></i> Jobs</div>
+      ${u?.role==='electrician'?'<div class="nav-item" data-page="tasks.html"><i class="fas fa-tasks"></i> My Tasks</div>':''}
+      <div class="nav-item active" data-page="materials.html"><i class="fas fa-boxes"></i> Materials</div>
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item" data-page="profile.html"><i class="fas fa-user-circle"></i> Profile</div>`;
+  }
+  initMaterials();
+  }); // end loadSession
+});
+</script>
+</body>
+</html>

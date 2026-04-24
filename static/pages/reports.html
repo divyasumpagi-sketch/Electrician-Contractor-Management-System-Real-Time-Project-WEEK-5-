@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — ElecPro</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-bolt"></i></div>
+      <div><div class="sidebar-title">ElecPro</div><div class="sidebar-sub">Admin Panel</div></div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar"></div>
+      <div class="user-info"><div class="name"></div><div class="role"></div></div>
+      <span class="role-badge"></span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <div class="nav-item" data-page="admin-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</div>
+      <div class="nav-item" data-page="electricians.html"><i class="fas fa-users-cog"></i> Electricians</div>
+      <div class="nav-item" data-page="jobs.html"><i class="fas fa-briefcase"></i> Jobs</div>
+      <div class="nav-item" data-page="tasks.html"><i class="fas fa-tasks"></i> Tasks</div>
+      <div class="nav-section-label">Resources</div>
+      <div class="nav-item" data-page="materials.html"><i class="fas fa-boxes"></i> Materials</div>
+      <div class="nav-item active" data-page="reports.html"><i class="fas fa-chart-bar"></i> Reports</div>
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item" data-page="profile.html"><i class="fas fa-user-circle"></i> Profile</div>
+    </nav>
+    <div class="sidebar-footer"><button class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+  </aside>
+  <div class="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="hamburger"><i class="fas fa-bars"></i></button>
+      <div class="top-bar-title">Reports</div>
+      <div class="top-bar-search"><i class="fas fa-search"></i><input type="text" placeholder="Search..."></div>
+      <div class="top-bar-actions">
+        <div class="user-avatar" style="width:36px;height:36px;font-size:.8rem;cursor:pointer" onclick="window.location.href='profile.html'"></div>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div><h1>Reports & Analytics</h1><p>Generate, view, and export operational reports.</p></div>
+        <div class="page-header-actions">
+          <div style="display:flex;gap:10px;align-items:center">
+            <input type="date" class="filter-select" style="padding:9px 14px" id="reportDate">
+            <button class="btn btn-primary report-generate-btn"><i class="fas fa-sync"></i> Refresh</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Report Summary -->
+      <div class="stats-grid" style="margin-bottom:24px">
+        <div class="stat-card blue">
+          <div class="stat-icon blue-bg"><i class="fas fa-briefcase"></i></div>
+          <div class="stat-info"><div class="val" id="rep-total-jobs">—</div><div class="lbl">Total Jobs</div></div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon green-bg"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-info"><div class="val" id="rep-completed-jobs">—</div><div class="lbl">Jobs Completed</div></div>
+        </div>
+        <div class="stat-card yellow">
+          <div class="stat-icon yellow-bg"><i class="fas fa-tasks"></i></div>
+          <div class="stat-info"><div class="val" id="rep-total-tasks">—</div><div class="lbl">Tasks Tracked</div></div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-icon red-bg"><i class="fas fa-boxes"></i></div>
+          <div class="stat-info"><div class="val" id="rep-low-stock">—</div><div class="lbl">Low Stock Alerts</div></div>
+        </div>
+      </div>
+
+      <!-- Report Cards Grid -->
+      <div class="grid-3" style="margin-bottom:24px">
+        <div class="report-card">
+          <div class="report-icon" style="background:rgba(30,111,217,0.1)"><i class="fas fa-calendar-day" style="color:var(--blue-main)"></i></div>
+          <h3>Daily Work Report</h3>
+          <p>Summary of all jobs, tasks, and worker activity for today.</p>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn btn-primary btn-sm report-generate-btn"><i class="fas fa-eye"></i> Preview</button>
+            <button type="button" class="btn btn-outline btn-sm report-generic-export"><i class="fas fa-download"></i> Export</button>
+          </div>
+        </div>
+        <div class="report-card">
+          <div class="report-icon" style="background:rgba(0,179,125,0.1)"><i class="fas fa-check-double" style="color:var(--success)"></i></div>
+          <h3>Task Completion Report</h3>
+          <p>Overview of task statuses, completion rates, and bottlenecks.</p>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-success btn-sm report-generate-btn"><i class="fas fa-eye"></i> Preview</button>
+            <button type="button" class="btn btn-outline btn-sm report-generic-export"><i class="fas fa-download"></i> Export</button>
+          </div>
+        </div>
+        <div class="report-card">
+          <div class="report-icon" style="background:rgba(245,166,35,0.1)"><i class="fas fa-user-clock" style="color:var(--warning)"></i></div>
+          <h3>Worker Activity Report</h3>
+          <p>Individual electrician performance, hours, and job completion rates.</p>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-warning btn-sm report-generate-btn"><i class="fas fa-eye"></i> Preview</button>
+            <button type="button" class="btn btn-outline btn-sm report-generic-export"><i class="fas fa-download"></i> Export</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Report Table -->
+      <div class="grid-21">
+        <!-- Job Status Breakdown -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Job Status Breakdown</span>
+            <button type="button" class="btn btn-outline btn-sm report-download-btn" id="exportJobBreakdownBtn"><i class="fas fa-download"></i> Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Electrician</th><th>Pending</th><th>In Progress</th><th>Completed</th><th>Cancelled</th><th>Total</th></tr></thead>
+              <tbody id="jobBreakdown"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Material Usage -->
+        <div class="card">
+          <div class="card-header"><span class="card-title">Material Usage</span></div>
+          <div class="card-body" id="matUsageList" style="padding:10px 16px"></div>
+        </div>
+      </div>
+
+      <!-- Task Completion Chart (visual) -->
+      <div class="card" style="margin-top:20px">
+        <div class="card-header">
+          <span class="card-title">Monthly Task Completion Overview</span>
+          <span style="font-size:.82rem;color:var(--grey-text)">Based on current data</span>
+        </div>
+        <div class="card-body">
+          <div id="chartBar" style="display:flex;flex-direction:column;gap:14px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const u = await loadSession();
+  if (!u || u.role !== 'admin') { window.location.href = 'login.html'; return; }
+  renderSidebarUser();
+  initReports();  // initReports in app.js handles API calls + chart
+
+  // Set today's date
+  const dateEl = document.getElementById('reportDate');
+  if (dateEl) dateEl.value = new Date().toISOString().split('T')[0];
+});
+</script>
+</body>
+</html>

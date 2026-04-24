@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard — ElecPro</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/style.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+<div class="app-layout">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+
+    <!-- Header -->
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon">
+        <i class="fas fa-bolt"></i>
+      </div>
+      <div>
+        <div class="sidebar-title">ElecPro</div>
+        <div class="sidebar-sub">Electrician</div>
+      </div>
+    </div>
+
+    <!-- User -->
+    <div class="sidebar-user">
+      <div class="user-avatar"></div>
+      <div class="user-info">
+        <div class="name"></div>
+        <div class="role"></div>
+      </div>
+      <span class="role-badge"></span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+
+      <div class="nav-section-label">My Work</div>
+
+      <div class="nav-item active" data-page="elec-dashboard.html">
+        <i class="fas fa-th-large"></i> Dashboard
+      </div>
+
+      <div class="nav-item" data-page="jobs.html">
+        <i class="fas fa-briefcase"></i> My Jobs
+      </div>
+
+      <div class="nav-item" data-page="tasks.html">
+        <i class="fas fa-tasks"></i> My Tasks
+      </div>
+
+      <div class="nav-item" data-page="materials.html">
+        <i class="fas fa-boxes"></i> Materials
+      </div>
+
+      <div class="nav-section-label">Account</div>
+
+      <div class="nav-item" data-page="profile.html">
+        <i class="fas fa-user-circle"></i> Profile
+      </div>
+
+    </nav>
+
+    <!-- Footer -->
+    <div class="sidebar-footer">
+      <button class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- Overlay -->
+  <div class="sidebar-overlay"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main-content">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <button class="hamburger">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="top-bar-title">My Dashboard</div>
+
+      <div class="top-bar-actions">
+        <div class="icon-btn" id="notifBtn" style="position:relative">
+          <i class="fas fa-bell"></i>
+          <span class="notif-dot"></span>
+        </div>
+
+        <div class="user-avatar"
+             style="width:36px;height:36px;font-size:.8rem;cursor:pointer"
+             onclick="window.location.href='profile.html'">
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CONTENT ================= -->
+    <div class="page-content">
+
+      <!-- Welcome -->
+      <div class="welcome-banner">
+        <div class="welcome-text">
+          <h2>Ready to work? ⚡</h2>
+          <p>Check your assigned jobs and tasks for today.</p>
+        </div>
+        <div class="welcome-icon">
+          <i class="fas fa-hard-hat"></i>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+
+        <div class="stat-card blue">
+          <div class="stat-icon blue-bg">
+            <i class="fas fa-briefcase"></i>
+          </div>
+          <div class="stat-info">
+            <div class="val" id="my-jobs-count">—</div>
+            <div class="lbl">My Total Jobs</div>
+          </div>
+        </div>
+
+        <div class="stat-card yellow">
+          <div class="stat-icon yellow-bg">
+            <i class="fas fa-hard-hat"></i>
+          </div>
+          <div class="stat-info">
+            <div class="val" id="my-active-count">—</div>
+            <div class="lbl">Active Jobs</div>
+          </div>
+        </div>
+
+        <div class="stat-card red">
+          <div class="stat-icon red-bg">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-info">
+            <div class="val" id="my-tasks-count">—</div>
+            <div class="lbl">Pending Tasks</div>
+          </div>
+        </div>
+
+        <div class="stat-card green">
+          <div class="stat-icon green-bg">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="stat-info">
+            <div class="val" id="my-done-count">—</div>
+            <div class="lbl">Completed Tasks</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Jobs -->
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-header">
+          <span class="card-title">My Assigned Jobs</span>
+          <a href="jobs.html" class="btn btn-ghost btn-sm">
+            View All <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="card-body">
+          <div id="myJobsGrid"
+               style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+          </div>
+        </div>
+      </div>
+
+      <!-- Tasks -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">My Tasks</span>
+          <a href="tasks.html" class="btn btn-ghost btn-sm">
+            Update Progress <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="card-body" style="padding:10px 16px">
+          <div class="activity-list" id="myTaskList"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= JS ================= -->
+<script src="../js/app.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  if (typeof loadSession === 'function') await loadSession();
+  if (typeof renderSidebarUser === 'function') renderSidebarUser();
+  if (typeof initElecDashboard === 'function') await initElecDashboard();
+});
+</script>
+
+</body>
+</html>

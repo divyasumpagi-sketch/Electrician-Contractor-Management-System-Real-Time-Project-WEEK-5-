@@ -1,0 +1,3 @@
+# ElecPro — Python Requirements
+# Only Flask is needed! sqlite3 and werkzeug come bundled with Python.
+Flask>=2.3.0

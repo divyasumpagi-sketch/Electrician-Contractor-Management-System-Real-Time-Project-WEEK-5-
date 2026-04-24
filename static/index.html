@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElecPro — Contractor Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ====== TOP NAV ====== -->
+<nav class="top-nav" id="topNav">
+  <div class="nav-logo">
+    <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+    ElecPro
+  </div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#roles">Roles</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="pages/login.html" class="btn btn-outline btn-sm">Log In</a>
+    <a href="pages/register.html" class="btn btn-primary btn-sm">Get Started</a>
+  </div>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-bolt"></i> Electrician Contractor Platform</div>
+    <h1>Manage Your <span>Electrical</span> Projects Smarter</h1>
+    <p>A unified platform for admins, electricians, and clients to manage jobs, track tasks, handle materials, and generate reports — all in one place.</p>
+    <div class="hero-actions">
+      <a href="pages/register.html" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> Get Started Free</a>
+      <a href="pages/login.html" class="btn btn-outline btn-lg"><i class="fas fa-sign-in-alt"></i> Log In</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">240+</div><div class="label">Projects Managed</div></div>
+      <div class="hero-stat"><div class="num">48</div><div class="label">Electricians</div></div>
+      <div class="hero-stat"><div class="num">99%</div><div class="label">Uptime</div></div>
+    </div>
+  </div>
+
+  <!-- Floating Dashboard Card -->
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-title">Live Dashboard</div>
+      <div class="hero-mini-stat">
+        <div class="hero-mini-icon" style="background:rgba(30,111,217,0.2)"><i class="fas fa-users" style="color:#7dc7ff"></i></div>
+        <div class="info"><div class="val">12</div><div class="lbl">Electricians Online</div></div>
+        <span class="badge-pill pill-green">Active</span>
+      </div>
+      <div class="hero-mini-stat">
+        <div class="hero-mini-icon" style="background:rgba(245,166,35,0.2)"><i class="fas fa-briefcase" style="color:#ffd580"></i></div>
+        <div class="info"><div class="val">34</div><div class="lbl">Active Jobs</div></div>
+        <span class="badge-pill pill-yellow">Running</span>
+      </div>
+      <div class="hero-mini-stat">
+        <div class="hero-mini-icon" style="background:rgba(0,179,125,0.2)"><i class="fas fa-check-circle" style="color:#4dffc3"></i></div>
+        <div class="info"><div class="val">128</div><div class="lbl">Tasks Completed</div></div>
+        <span class="badge-pill pill-blue">This Month</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FEATURES ====== -->
+<section class="section" id="features" style="background:var(--white)">
+  <div class="section-header">
+    <span class="section-label">Features</span>
+    <h2 class="section-title">Everything You Need to Run Efficiently</h2>
+    <p class="section-sub">Purpose-built tools for electrical contracting operations, from job creation to final reports.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-users-cog" style="color:var(--blue-main)"></i></div>
+      <h3>Electrician Management</h3>
+      <p>Add, manage, and track all electricians in your organization with status tracking and specialization profiles.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-briefcase" style="color:var(--blue-main)"></i></div>
+      <h3>Job Management</h3>
+      <p>Create and assign jobs with locations, deadlines, priorities, and track progress through every stage.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-tasks" style="color:var(--blue-main)"></i></div>
+      <h3>Task Tracking</h3>
+      <p>Break jobs into granular tasks, assign them to workers, and monitor progress with visual indicators.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-boxes" style="color:var(--blue-main)"></i></div>
+      <h3>Materials Tracking</h3>
+      <p>Keep tabs on inventory levels, usage rates, and get alerts when materials run low on active projects.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-chart-bar" style="color:var(--blue-main)"></i></div>
+      <h3>Reports & Analytics</h3>
+      <p>Generate daily work reports, task completion summaries, and worker activity logs in one click.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-shield-alt" style="color:var(--blue-main)"></i></div>
+      <h3>Role-Based Access</h3>
+      <p>Granular access control — Admin, Electrician, and User roles each see exactly what they need.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== HOW IT WORKS ====== -->
+<section class="section how-bg" id="how">
+  <div class="section-header">
+    <span class="section-label" style="background:rgba(255,255,255,0.12);color:var(--blue-light)">Process</span>
+    <h2 class="section-title" style="color:#fff">How It Works</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.55)">Get your team up and running in four simple steps.</p>
+  </div>
+  <div class="steps-row">
+    <div class="step-card"><div class="step-num">1</div><h3>Create Account</h3><p>Register as Admin, Electrician, or Client — each role unlocks a tailored dashboard.</p></div>
+    <div class="step-card"><div class="step-num">2</div><h3>Add Electricians</h3><p>Build your team by adding electricians with their specializations and contact info.</p></div>
+    <div class="step-card"><div class="step-num">3</div><h3>Assign Jobs & Tasks</h3><p>Create jobs, assign them to electricians, and break them down into trackable tasks.</p></div>
+    <div class="step-card"><div class="step-num">4</div><h3>Track & Report</h3><p>Monitor real-time progress, manage materials, and generate professional reports.</p></div>
+  </div>
+</section>
+
+<!-- ====== ROLES ====== -->
+<section class="section" id="roles">
+  <div class="section-header">
+    <span class="section-label">Access Levels</span>
+    <h2 class="section-title">Three Roles, One Platform</h2>
+    <p class="section-sub">Each role gets a tailored experience with the right access at all times.</p>
+  </div>
+  <div class="features-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+    <div class="feature-card" style="border-top:3px solid var(--blue-main)">
+      <div class="feature-icon" style="background:rgba(30,111,217,0.1)"><i class="fas fa-crown" style="color:var(--blue-main)"></i></div>
+      <h3>Admin</h3>
+      <p>Full access to all modules — manage electricians, jobs, tasks, materials, and generate any report. Complete system control.</p>
+      <ul style="margin-top:14px;display:flex;flex-direction:column;gap:6px">
+        <li style="font-size:.85rem;color:var(--grey-text);display:flex;gap:8px"><i class="fas fa-check" style="color:var(--success)"></i> Full CRUD on all data</li>
+        <li style="font-size:.85rem;color:var(--grey-text);display:flex;gap:8px"><i class="fas fa-check" style="color:var(--success)"></i> View all reports</li>
+        <li style="font-size:.85rem;color:var(--grey-text);display:flex;gap:8px"><i class="fas fa-check" style="color:var(--success)"></i> Manage users & roles</li>
+      </ul>
+    </div>
+    <div class="feature-card" style="border-top:3px solid var(--warning)">
+      <div class="feature-icon" style="background:rgba(245,166,35,0.1)"><i class="fas fa-hard-hat" style="color:var(--warning)"></i></div>
+      <h3>Electrician</h3>
+      <p>View assigned jobs and tasks, update progress, and check material usage for active projects.</p>
+      <ul style="margin-top:14px;display:flex;flex-direction:column;gap:6px">
+        <li style="font-size:.85rem;color:var(--grey-text);display:flex;gap:8px"><i class="fas fa-check" style="color:var(--success)"></i> View own jobs & tasks</li>
+        <li style="font-size:.85rem;color:var(--grey-text);display:flex;gap:8px"><i class="fas fa-check" style="color:var(--success)"></i> Update task progress</li>
+        <li style="font-size:.85rem;color:var(--grey-text);display:flex;gap:8px"><i class="fas fa-times" style="color:var(--danger)"></i> No admin controls</li>
+      </ul>
+    </div>
+    <div class="feature-card" style="border-top:3px solid var(--success)">
+      <div class="feature-icon" style="background:rgba(0,179,125,0.1)"><i class="fas fa-user" style="color:var(--success)"></i></div>
+      <h3>Client / User</h3>
+      <p>View available electricians, track job statuses, and browse the team — with a read-only experience.</p>
+      <ul style="margin-top:14px;display:flex;flex-direction:column;gap:6px">
+        <li style="font-size:.85rem;color:var(--grey-text);display:flex;gap:8px"><i class="fas fa-check" style="color:var(--success)"></i> View electrician profiles</li>
+        <li style="font-size:.85rem;color:var(--grey-text);display:flex;gap:8px"><i class="fas fa-check" style="color:var(--success)"></i> Track job statuses</li>
+        <li style="font-size:.85rem;color:var(--grey-text);display:flex;gap:8px"><i class="fas fa-times" style="color:var(--danger)"></i> Read-only access</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<section style="background:linear-gradient(135deg,var(--blue-dark),var(--blue-mid));padding:80px 5%;text-align:center">
+  <h2 style="color:#fff;font-size:2.2rem;margin-bottom:14px">Ready to Take Control?</h2>
+  <p style="color:rgba(255,255,255,0.65);margin-bottom:36px;max-width:480px;margin-left:auto;margin-right:auto">Join teams managing electrical projects more efficiently with ElecPro.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+    <a href="pages/register.html" class="btn btn-primary btn-lg" style="background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.3);color:#fff">
+      <i class="fas fa-user-plus"></i> Create Free Account
+    </a>
+    <a href="pages/login.html" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.4);color:#fff">
+      <i class="fas fa-sign-in-alt"></i> Log In
+    </a>
+  </div>
+  <!-- Demo credentials hint -->
+  <div style="margin-top:40px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+    <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 20px;text-align:left">
+      <div style="font-size:.72rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Admin Demo</div>
+      <div style="font-size:.85rem;color:#fff">admin@gmail.com / admin123</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 20px;text-align:left">
+      <div style="font-size:.72rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Electrician Demo</div>
+      <div style="font-size:.85rem;color:#fff">electrician@gmail.com / elec123</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:14px 20px;text-align:left">
+      <div style="font-size:.72rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">User Demo</div>
+      <div style="font-size:.85rem;color:#fff">user1@gmail.com / user123</div>
+    </div>
+  </div>
+</section>
+
+<script src="js/app.js"></script>
+</body>
+</html>

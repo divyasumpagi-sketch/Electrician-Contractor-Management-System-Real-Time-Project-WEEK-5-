@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electricians — ElecPro</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-bolt"></i></div>
+      <div><div class="sidebar-title">ElecPro</div><div class="sidebar-sub" id="sidebarSub">Panel</div></div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar"></div>
+      <div class="user-info"><div class="name"></div><div class="role"></div></div>
+      <span class="role-badge"></span>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-footer"><button class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+  </aside>
+  <div class="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="hamburger"><i class="fas fa-bars"></i></button>
+      <div class="top-bar-title">Electrician Management</div>
+      <div class="top-bar-search"><i class="fas fa-search"></i><input type="text" placeholder="Search..."></div>
+      <div class="top-bar-actions">
+        <div class="user-avatar" style="width:36px;height:36px;font-size:.8rem;cursor:pointer" onclick="window.location.href='profile.html'"></div>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div>
+          <h1>Electricians</h1>
+          <p>View and manage your workforce.</p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-primary" id="addElecBtn" style="display:none"><i class="fas fa-user-plus"></i> Add Electrician</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px">
+        <div class="stat-card blue" style="padding:16px 20px">
+          <div class="stat-icon blue-bg" style="width:42px;height:42px;font-size:1rem"><i class="fas fa-users"></i></div>
+          <div class="stat-info"><div class="val" style="font-size:1.5rem" id="total-elec">—</div><div class="lbl">Total</div></div>
+        </div>
+        <div class="stat-card green" style="padding:16px 20px">
+          <div class="stat-icon green-bg" style="width:42px;height:42px;font-size:1rem"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-info"><div class="val" style="font-size:1.5rem" id="active-elec">—</div><div class="lbl">Active</div></div>
+        </div>
+        <div class="stat-card yellow" style="padding:16px 20px">
+          <div class="stat-icon yellow-bg" style="width:42px;height:42px;font-size:1rem"><i class="fas fa-briefcase"></i></div>
+          <div class="stat-info"><div class="val" style="font-size:1.5rem" id="onjob-elec">—</div><div class="lbl">On Jobs</div></div>
+        </div>
+        <div class="stat-card red" style="padding:16px 20px">
+          <div class="stat-icon red-bg" style="width:42px;height:42px;font-size:1rem"><i class="fas fa-pause-circle"></i></div>
+          <div class="stat-info"><div class="val" style="font-size:1.5rem" id="inactive-elec">—</div><div class="lbl">Inactive</div></div>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="elecSearch">
+        <div class="search-input" style="flex:2">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search by name, email, specialization...">
+        </div>
+        <select class="filter-select" id="specFilter">
+          <option value="">All Specializations</option>
+          <option>Industrial</option><option>Residential</option><option>Commercial</option><option>Solar</option><option>General</option><option>HVAC</option>
+        </select>
+        <select class="filter-select" id="statusElecFilter">
+          <option value="">All Statuses</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data-table" id="elecTable">
+            <thead><tr>
+              <th>Electrician</th>
+              <th>Phone</th>
+              <th>Specialization</th>
+              <th>Active Jobs</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit Electrician Modal -->
+<div class="modal-overlay" id="elecModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="elecModalTitle">Add Electrician</h3>
+      <button class="modal-close" onclick="closeModal('elecModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="elecForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" id="ef-name" class="form-control" placeholder="John Watt" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email *</label>
+            <input type="email" id="ef-email" class="form-control" placeholder="john@elecpro.com" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="tel" id="ef-phone" class="form-control" placeholder="555-0100">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Specialization</label>
+            <select id="ef-spec" class="form-control">
+              <option value="">General</option>
+              <option>Industrial</option><option>Residential</option>
+              <option>Commercial</option><option>Solar</option><option>HVAC</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select id="ef-status" class="form-control">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="cancelElecModal">Cancel</button>
+      <button class="btn btn-primary" onclick="document.getElementById('elecForm').dispatchEvent(new Event('submit'))">
+        <i class="fas fa-save"></i> Save Electrician
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  loadSession().then(u => {
+    renderSidebarUser();
+    const nav = document.getElementById('sidebarNav');
+    const sub = document.getElementById('sidebarSub');
+    if (u?.role === 'admin') {
+      sub.textContent = 'Admin Panel';
+      nav.innerHTML = `
+        <div class="nav-section-label">Main</div>
+        <div class="nav-item" data-page="admin-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</div>
+        <div class="nav-item active" data-page="electricians.html"><i class="fas fa-users-cog"></i> Electricians</div>
+        <div class="nav-item" data-page="jobs.html"><i class="fas fa-briefcase"></i> Jobs</div>
+        <div class="nav-item" data-page="tasks.html"><i class="fas fa-tasks"></i> Tasks</div>
+        <div class="nav-section-label">Resources</div>
+        <div class="nav-item" data-page="materials.html"><i class="fas fa-boxes"></i> Materials</div>
+        <div class="nav-item" data-page="reports.html"><i class="fas fa-chart-bar"></i> Reports</div>
+        <div class="nav-section-label">Account</div>
+        <div class="nav-item" data-page="profile.html"><i class="fas fa-user-circle"></i> Profile</div>`;
+    } else if (u?.role === 'electrician') {
+      sub.textContent = 'Electrician';
+      nav.innerHTML = `
+        <div class="nav-section-label">My Work</div>
+        <div class="nav-item" data-page="elec-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</div>
+        <div class="nav-item" data-page="jobs.html"><i class="fas fa-briefcase"></i> My Jobs</div>
+        <div class="nav-item" data-page="tasks.html"><i class="fas fa-tasks"></i> My Tasks</div>
+        <div class="nav-item active" data-page="electricians.html"><i class="fas fa-users-cog"></i> Team</div>
+        <div class="nav-item" data-page="materials.html"><i class="fas fa-boxes"></i> Materials</div>
+        <div class="nav-section-label">Account</div>
+        <div class="nav-item" data-page="profile.html"><i class="fas fa-user-circle"></i> Profile</div>`;
+    } else {
+      sub.textContent = 'Client View';
+      nav.innerHTML = `
+        <div class="nav-section-label">Overview</div>
+        <div class="nav-item" data-page="user-dashboard.html"><i class="fas fa-th-large"></i> Dashboard</div>
+        <div class="nav-item" data-page="jobs.html"><i class="fas fa-briefcase"></i> Jobs</div>
+        <div class="nav-item active" data-page="electricians.html"><i class="fas fa-hard-hat"></i> Electricians</div>
+        <div class="nav-section-label">Account</div>
+        <div class="nav-item" data-page="profile.html"><i class="fas fa-user-circle"></i> Profile</div>`;
+    }
+    initElectricians();
+  });
+});
+</script>
+</body>
+</html>
