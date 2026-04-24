@@ -92,6 +92,19 @@ This project was developed as part of a real-time industry-oriented assignment.
 * Error & success messages
 
 ---
+The database is created and seeded with demo data automatically on first run.
+
+---
+
+## 🔐 Demo Accounts
+
+| Role        | Email                    | Password  |
+|-------------|--------------------------|-----------|
+| Admin       | admin@gmail.com          | admin123  |
+| Electrician | electrician@gmail.com    | elec123   |
+| Client/User | user1@gmail.com          | user123   |
+
+---
 
 ## 🛠️ Tech Stack
 
