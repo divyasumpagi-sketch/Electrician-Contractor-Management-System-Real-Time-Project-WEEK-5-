@@ -30,7 +30,19 @@ This project was developed as part of a real-time industry-oriented assignment.
   * Update task status
 
 ---
+---
+## 🆕 Newly Added Features
 
+* **Role-Based Access:** Admin & Electrician roles with secure access
+* **Advanced Dashboard:** Task stats with charts (completed/pending)
+* **API Optimization:** Clean structure with proper error handling
+* **Security:** JWT authentication, password hashing, input validation
+* **File Upload:** Upload job images and reports
+* **Deployment Ready:** Configured for hosting (Vercel/Render)
+* **Code Cleanup:** Structured folders and removed unused code
+* **UI Improvements:** Better design, navigation, and user experience
+
+--- 
 ### 📊 Advanced Dashboard
 
 * Total tasks overview
@@ -124,16 +136,7 @@ project/
 ```
 
 ---
-## 🆕 Newly Added Features
 
-* **Role-Based Access:** Admin & Electrician roles with secure access
-* **Advanced Dashboard:** Task stats with charts (completed/pending)
-* **API Optimization:** Clean structure with proper error handling
-* **Security:** JWT authentication, password hashing, input validation
-* **File Upload:** Upload job images and reports
-* **Deployment Ready:** Configured for hosting (Vercel/Render)
-* **Code Cleanup:** Structured folders and removed unused code
-* **UI Improvements:** Better design, navigation, and user experience
 
 
 ## ⚙️ Installation & Setup
